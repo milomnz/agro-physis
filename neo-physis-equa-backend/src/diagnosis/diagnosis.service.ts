@@ -132,6 +132,70 @@ const QUESTION_LABELS: Record<
       keywords: ['pudri', 'virus', 'mosaico', 'deform', 'enanismo', 'bacteria'],
     },
   },
+  ubicacion: {
+    bordes: {
+      label: 'En los bordes o puntas',
+      keywords: ['borde', 'punta', 'marchit', 'seca'],
+    },
+    centro: {
+      label: 'En el centro de la hoja',
+      keywords: ['centro', 'concentric', 'pustul'],
+    },
+    enves: {
+      label: 'En el envés de la hoja',
+      keywords: ['enves', 'polvo', 'pustul', 'telaran'],
+    },
+    toda: {
+      label: 'En toda la hoja',
+      keywords: ['toda la hoja', 'clorosis general', 'mosaico'],
+    },
+  },
+  color: {
+    amarillo: {
+      label: 'Amarillo',
+      keywords: ['amarill', 'clorosis', 'palid'],
+    },
+    oscuro: {
+      label: 'Marrón o negro',
+      keywords: ['marron', 'negro', 'oscur', 'concentric'],
+    },
+    blanco: {
+      label: 'Blanco o gris',
+      keywords: ['blanco', 'gris', 'ceniza', 'polvo', 'oidio', 'mildiu'],
+    },
+    anaranjado: {
+      label: 'Anaranjado',
+      keywords: ['anaranjad', 'roya', 'pustul'],
+    },
+  },
+  progresion: {
+    rapido: {
+      label: 'Apareció y avanzó rápido',
+      keywords: ['rapid', 'defolia', 'agujero', 'larva'],
+    },
+    lento: {
+      label: 'Fue apareciendo poco a poco',
+      keywords: ['poco a poco', 'clorosis', 'enrollad', 'amarill'],
+    },
+    detenido: {
+      label: 'Parece estancado',
+      keywords: ['estanc', 'lesion', 'necros'],
+    },
+  },
+  ambiente: {
+    humedo: {
+      label: 'Lluvias o mucha humedad',
+      keywords: ['humedad', 'lluvia', 'mildiu', 'roya', 'hongo'],
+    },
+    seco: {
+      label: 'Calor y sequedad',
+      keywords: ['seco', 'calor', 'acaro', 'telaran'],
+    },
+    normal: {
+      label: 'Clima normal',
+      keywords: ['clima normal', 'cultivo'],
+    },
+  },
 };
 
 const BASE_PEST_CATALOG: Array<
@@ -144,6 +208,7 @@ const BASE_PEST_CATALOG: Array<
     symptoms: [
       'Manchas amarillas en las hojas',
       'Polvo o pústulas anaranjadas en el envés',
+      'Aparece poco a poco en clima humedo con lluvias',
       'Caída de hojas',
     ],
     affectedCrops: [],
@@ -153,8 +218,9 @@ const BASE_PEST_CATALOG: Array<
     scientificName: 'Alternaria solani',
     severity: Severity.MEDIA,
     symptoms: [
-      'Manchas oscuras concéntricas en las hojas',
-      'Amarillamiento foliar',
+      'Manchas marrones oscuras concéntricas en el centro de la hoja',
+      'Amarillamiento foliar en los bordes',
+      'Progresa poco a poco con humedad',
       'Hojas que se secan',
     ],
     affectedCrops: [],
@@ -164,8 +230,9 @@ const BASE_PEST_CATALOG: Array<
     scientificName: 'Spodoptera frugiperda',
     severity: Severity.ALTA,
     symptoms: [
-      'Agujeros o mordeduras en las hojas',
-      'Presencia de larvas o gusanos en brotes y tallos',
+      'Agujeros en el centro y bordes de las hojas',
+      'Mordeduras que avanzan rapido',
+      'Presencia de larvas en brotes tiernos',
     ],
     affectedCrops: [],
   },
@@ -174,8 +241,10 @@ const BASE_PEST_CATALOG: Array<
     scientificName: 'Aphis gossypii',
     severity: Severity.MEDIA,
     symptoms: [
-      'Hojas amarillas y enrolladas',
-      'Insectos pequeños agrupados en hojas y tallos tiernos',
+      'Hojas amarillas y enrolladas en brotes tiernos',
+      'Insectos pequeños agrupados en el envés y tallos tiernos',
+      'Aparece rapido en clima normal',
+      'Frutos o flores afectados',
     ],
     affectedCrops: [],
   },
@@ -184,8 +253,9 @@ const BASE_PEST_CATALOG: Array<
     scientificName: 'Tetranychus urticae',
     severity: Severity.MEDIA,
     symptoms: [
-      'Puntos diminutos amarillos en las hojas',
-      'Telarañas finas',
+      'Puntos diminutos amarillos en toda la hoja',
+      'Telarañas finas en el envés',
+      'Aparece en clima seco y calor',
       'Hojas que se secan',
     ],
     affectedCrops: [],
@@ -195,9 +265,10 @@ const BASE_PEST_CATALOG: Array<
     scientificName: 'Fusarium oxysporum',
     severity: Severity.ALTA,
     symptoms: [
-      'Planta que se marchita o se seca',
+      'Planta que se marchita por los bordes',
       'Pudrición en raíces o base del tallo',
-      'Clorosis general',
+      'Clorosis general que avanza lento',
+      'No se observa nada encima de la hoja',
     ],
     affectedCrops: [],
   },

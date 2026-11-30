@@ -1,4 +1,4 @@
-import { DataSource, SelectQueryBuilder } from 'typeorm';
+import { DataSource, ObjectLiteral, SelectQueryBuilder } from 'typeorm';
 import { CropsService } from './crops/crops.service';
 import { Crop } from './crops/entities/crop.entity';
 import { Farm } from './farms/entities/farm.entity';
@@ -27,7 +27,7 @@ describe('SQL de pertenencia (TypeORM)', () => {
   let cropsService: CropsService;
   let pestsService: PestsService;
 
-  const capture = (qb: SelectQueryBuilder<unknown>) =>
+  const capture = (qb: SelectQueryBuilder<ObjectLiteral>) =>
     queries.push({ sql: qb.getQuery(), params: qb.getParameters() });
 
   // Filtro por owner_id sobre la tabla farms unida en el JOIN.
@@ -54,13 +54,13 @@ describe('SQL de pertenencia (TypeORM)', () => {
     queries = [];
     jest
       .spyOn(SelectQueryBuilder.prototype, 'getMany')
-      .mockImplementation(function (this: SelectQueryBuilder<unknown>) {
+      .mockImplementation(function (this: SelectQueryBuilder<ObjectLiteral>) {
         capture(this);
         return Promise.resolve([]);
       });
     jest
       .spyOn(SelectQueryBuilder.prototype, 'getOne')
-      .mockImplementation(function (this: SelectQueryBuilder<unknown>) {
+      .mockImplementation(function (this: SelectQueryBuilder<ObjectLiteral>) {
         capture(this);
         return Promise.resolve({ id: 'stub' });
       });
