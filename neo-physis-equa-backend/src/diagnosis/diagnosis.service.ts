@@ -272,6 +272,72 @@ const BASE_PEST_CATALOG: Array<
     ],
     affectedCrops: [],
   },
+    {
+    commonName: 'Oídio o cenicilla polvorienta',
+    scientificName: 'Erysiphe cichoracearum',
+    severity: Severity.MEDIA,
+    symptoms: [
+      'Polvo blanco o ceniza gris sobre toda la hoja y tallos',
+      'Manchas superficiales de oidio que aparecen poco a poco',
+      'Frecuente en clima seco o clima normal',
+    ],
+    affectedCrops: [],
+  },
+  {
+    commonName: 'Mildiu velloso',
+    scientificName: 'Peronospora spp.',
+    severity: Severity.ALTA,
+    symptoms: [
+      'Pelusa o moho gris y blanco en el envés de la hoja',
+      'Manchas amarillas y marrones en los bordes que avanzan rapido',
+      'Favorecido por lluvias y mucha humedad',
+    ],
+    affectedCrops: [],
+  },
+  {
+    commonName: 'Broca o perforador del fruto',
+    scientificName: 'Hypothenemus hampei',
+    severity: Severity.ALTA,
+    symptoms: [
+      'Agujeros pequeños y galerias perforadas en frutos, granos o cerezas',
+      'Presencia de insectos o escarabajo broca con lesiones color marron o negro',
+      'Daño interno en el centro del fruto',
+    ],
+    affectedCrops: [],
+  },
+  {
+    commonName: 'Antracnosis de frutos y hojas',
+    scientificName: 'Colletotrichum gloeosporioides',
+    severity: Severity.ALTA,
+    symptoms: [
+      'Manchas hundidas de color marron oscuro o negro en frutos, flores y bordes de hojas',
+      'Lesiones necroticas por hongo favorecidas por lluvias y humedad',
+      'Secamiento de ramas y pudricion localizada',
+    ],
+    affectedCrops: [],
+  },
+  {
+    commonName: 'Cochinilla harinosa o mosca blanca',
+    scientificName: 'Planococcus citri',
+    severity: Severity.BAJA,
+    symptoms: [
+      'Insectos cubiertos de algodon blanco en tallos, ramas y envés de las hojas',
+      'Clorosis y amarillamiento que aparece poco a poco en clima seco o clima normal',
+      'Debilitamiento de brotes por cochinilla o mosca',
+    ],
+    affectedCrops: [],
+  },
+  {
+    commonName: 'Virus del mosaico foliar',
+    scientificName: 'Potyvirus spp.',
+    severity: Severity.MEDIA,
+    symptoms: [
+      'Mosaico amarillo y decoloracion distribuida en toda la hoja',
+      'Deformacion foliar y enanismo por virus sin insectos visibles encima',
+      'Crecimiento estancado del cultivo en clima normal',
+    ],
+    affectedCrops: [],
+  },
 ];
 
 const SEVERITY_WEIGHT: Record<Severity, number> = {
