@@ -54,7 +54,6 @@ export default function HomeScreen() {
       >
         <BrandHero
           logo={<BrandLogo size={80} />}
-          eyebrow="Agro Physis"
           title={`Hola, ${session.nombre}`}
           subtitle="Gestiona tus fincas, cultivos y plagas desde aquí o desde el menú lateral."
         >
