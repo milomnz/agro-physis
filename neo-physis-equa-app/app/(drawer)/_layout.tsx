@@ -68,7 +68,7 @@ function CustomDrawerContent({ onClose }: { onClose: () => void }) {
         bleed
         title="Agro Physis"
         subtitle="Menú de gestión"
-        logo={<BrandLogo size={64} />}
+        logo={<BrandLogo size={76} />}
       />
 
       <ScrollView className="flex-1" contentContainerClassName="gap-2 px-4 py-5">

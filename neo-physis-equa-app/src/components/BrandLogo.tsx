@@ -6,7 +6,7 @@ interface BrandLogoProps {
 }
 
 export default function BrandLogo({
-  size = 64,
+  size = 72,
   accessibilityLabel = 'Logo de Agro Physis',
 }: BrandLogoProps) {
   return (

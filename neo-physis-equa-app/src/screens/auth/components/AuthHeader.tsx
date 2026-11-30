@@ -13,7 +13,7 @@ export default function AuthHeader({ subtitle }: AuthHeaderProps) {
       eyebrow="Ciencia y datos para el campo"
       title="Agro Physis"
       subtitle={subtitle}
-      logo={<BrandLogo size={72} />}
+      logo={<BrandLogo size={84} />}
     />
   );
 }
