@@ -26,6 +26,11 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F5F2EA"
+    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.juancarvajalsteam.agrophysis"
