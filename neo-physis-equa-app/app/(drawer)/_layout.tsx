@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter, usePathname, type Href } from 'expo-router';
 import { useAccessibility } from '../../src/accessibility/context';
 import BrandHero, { HeaderBackground } from '../../src/components/BrandHero';
+import BrandLogo from '../../src/components/BrandLogo';
 import Screen from '../../src/components/Screen';
 import { useSession } from '../../src/hooks/useSession';
 import { colors, fonts, gradients } from '../../src/theme/tokens';
@@ -63,7 +64,12 @@ function CustomDrawerContent({ onClose }: { onClose: () => void }) {
 
   return (
     <Screen>
-      <BrandHero bleed title="Agro Physis" subtitle="Menú de gestión" />
+      <BrandHero
+        bleed
+        title="Agro Physis"
+        subtitle="Menú de gestión"
+        logo={<BrandLogo size={76} />}
+      />
 
       <ScrollView className="flex-1" contentContainerClassName="gap-2 px-4 py-5">
         <NavItem path="/home" icon="home" label="Inicio" onNavigate={navigate} />

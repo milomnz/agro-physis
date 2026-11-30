@@ -16,6 +16,8 @@ interface BrandHeroProps {
   eyebrow?: string;
   /** Reemplaza el medallón de la hoja (p. ej. la inicial del perfil). */
   badge?: ReactNode;
+  /** Logotipo de la marca; tiene prioridad sobre badge. */
+  logo?: ReactNode;
   /** A todo lo ancho, bajo la barra de estado y con la curva suave inferior del manual. */
   bleed?: boolean;
   children?: ReactNode;
@@ -26,6 +28,7 @@ export default function BrandHero({
   subtitle,
   eyebrow,
   badge,
+  logo,
   bleed = false,
   children,
 }: BrandHeroProps) {
@@ -43,7 +46,7 @@ export default function BrandHero({
         },
       ]}
     >
-      {badge ?? <IconBadge icon="leaf" size="lg" />}
+      {logo ?? badge ?? <IconBadge icon="leaf" size="lg" />}
       {eyebrow ? (
         <Text className="mt-2 text-sm font-inter-semibold text-lima">{eyebrow}</Text>
       ) : null}

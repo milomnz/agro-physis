@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, type Href } from 'expo-router';
 
 import BrandHero from '../../components/BrandHero';
+import BrandLogo from '../../components/BrandLogo';
 import Button from '../../components/Button';
 import Card from '../../components/Card';
 import IconBadge from '../../components/IconBadge';
@@ -52,7 +53,7 @@ export default function HomeScreen() {
         contentContainerStyle={{ padding: space.gutter, paddingBottom: insets.bottom + space.gutter }}
       >
         <BrandHero
-          eyebrow="Agro Physis"
+          logo={<BrandLogo size={80} />}
           title={`Hola, ${session.nombre}`}
           subtitle="Gestiona tus fincas, cultivos y plagas desde aquí o desde el menú lateral."
         >

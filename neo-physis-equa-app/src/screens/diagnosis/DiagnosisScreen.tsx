@@ -46,9 +46,7 @@ export default function DiagnosisScreen() {
     answer,
     goBack,
     restart,
-    showLocalFallbackButton,
     saveMatchToHistory,
-    useLocalDiagnosisNow,
     dismissError,
   } = useDiagnosis();
 
@@ -66,27 +64,7 @@ export default function DiagnosisScreen() {
     }
 
     if (stage === "analyzing") {
-      return (
-        <Screen>
-          <View className="flex-1 justify-center gap-4 px-6">
-            <LoadingView label="Analizando la hoja y los síntomas…" />
-            {showLocalFallbackButton ? (
-              <Card className="gap-3">
-                <Text className={`${type.caption} text-center ${palette.sub}`}>
-                  El análisis con inteligencia artificial está tardando más de
-                  lo habitual.
-                </Text>
-                <Button
-                  text="Usar diagnóstico local ahora"
-                  icon="flash-outline"
-                  secondary
-                  onPress={useLocalDiagnosisNow}
-                />
-              </Card>
-            ) : null}
-          </View>
-        </Screen>
-      );
+      return "Analizando la hoja y los síntomas…";
     }
 
     if (stage === "question" && question) {
@@ -153,7 +131,7 @@ export default function DiagnosisScreen() {
             <ScreenTitle
               icon="medkit"
               title="¿Qué cultivo quieres revisar?"
-              subtitle="Toma una foto de la hoja, responde 3 preguntas y obtén el diagnóstico por voz."
+              subtitle={`Toma una foto de la hoja, responde ${totalQuestions} preguntas y obtén el diagnóstico por voz.`}
             />
             {crops.length === 0 ? (
               <EmptyState
