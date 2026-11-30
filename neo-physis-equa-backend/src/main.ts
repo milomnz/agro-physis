@@ -14,23 +14,31 @@ async function bootstrap() {
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }),
   );
 
-  // Habilitar CORS
+  const configService = app.get(ConfigService);
+  const rawCorsOrigins = configService.get<string>('CORS_ORIGINS')?.trim();
+  const allowedOrigins = rawCorsOrigins
+    ? rawCorsOrigins
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean)
+    : [
+        'http://localhost:3000',
+        'http://localhost:8081',
+        'http://localhost:19006',
+      ];
+
+  // Habilitar CORS solo a los dominios configurados
   app.enableCors({
-    origin: [
-      'http://localhost:3000',
-      'http://localhost:8081',
-      'http://localhost:19006',
-    ],
+    origin: allowedOrigins,
     credentials: true,
   });
 
   // JSON para la app: sin ETag ni respuestas 304 condicionales.
   app.getHttpAdapter().getInstance().disable('etag');
 
-  const configService = app.get(ConfigService);
   const port = configService.get<number>('PORT') || 8080;
 
-  await app.listen(port);
+  await app.listen(port, '0.0.0.0');
   console.log(`Aplicación corriendo en: http://localhost:${port}`);
 }
 void bootstrap();
